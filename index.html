@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060d1c">
+  <meta name="robots" content="noindex,nofollow">
+  <title>給小恩</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23060d1c'/%3E%3Ccircle cx='15' cy='16' r='8' fill='%23f3d99c'/%3E%3Ccircle cx='18.5' cy='14' r='6.5' fill='%23060d1c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="veil-active">
+  <!-- Minimal opening veil -->
+  <div id="arrival" class="arrival" role="region" aria-label="給小恩">
+    <div class="arrival-glow" aria-hidden="true"></div>
+    <div class="arrival-stars" aria-hidden="true">
+      <span class="star s1">✧</span>
+      <span class="star s2">✦</span>
+      <span class="star s3">✧</span>
+    </div>
+    <div class="arrival-inner">
+      <button type="button" id="open-moon" class="arrival-moon" aria-label="進入畫面">
+        <svg viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true">
+          <path d="M40.5 11.2A21.5 21.5 0 1 0 52.8 42.6 17.5 17.5 0 1 1 40.5 11.2Z" fill="#f5dfb0"/>
+        </svg>
+      </button>
+      <h1 class="arrival-title">小恩</h1>
+      <button type="button" id="open-gift" class="btn-moon">送給妳</button>
+    </div>
+  </div>
+
+  <!-- Full-viewport quiet gallery stage -->
+  <main id="keepsake" class="keepsake" aria-hidden="true">
+    <div class="stage-shell">
+      <div id="stage-viewport" class="stage-viewport">
+        <div id="stage-frame" class="stage-frame">
+          <img
+            id="hero-artwork"
+            src="assets/moonlight-pier-desktop.png"
+            width="2560"
+            height="1440"
+            fetchpriority="high"
+            decoding="async"
+            alt="深夜彎月下的木棧橋插畫"
+          >
+          <canvas id="shimmer-canvas" class="shimmer-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Whisper-quiet corner controls -->
+    <nav class="corner-nav" aria-label="畫面控制">
+      <button type="button" id="toggle-shimmer" class="icon-pill">靜止</button>
+      <button type="button" id="open-originals" class="icon-pill icon-pill-save" aria-label="原圖檔案" title="原圖">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3.5v9.5"/>
+          <path d="M6.2 9.8 10 13.6l3.8-3.8"/>
+          <path d="M4 16.2h12"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Quiet Originals Sheet & Full-Image Inspector (only appears if she chooses to click the subtle ↓ icon) -->
+  <dialog id="originals-dialog" class="sheet" closedby="any" aria-labelledby="sheet-title">
+    <div class="sheet-shell">
+      <header class="sheet-header">
+        <div class="sheet-heading">
+          <button type="button" id="sheet-back" class="icon-pill" hidden aria-label="返回列表">←</button>
+          <h2 id="sheet-title">原圖</h2>
+          <span id="sheet-meta" class="sheet-meta" hidden></span>
+        </div>
+        <button type="button" id="sheet-close" class="icon-pill" aria-label="關閉">✕</button>
+      </header>
+
+      <!-- List view: quiet, neutral crop options with zero pressure -->
+      <ul id="sheet-list" class="originals-list" role="list">
+        <li class="original-row">
+          <button type="button" class="row-preview preview-wide" data-preview="desktop" aria-label="檢視橫式原圖">
+            <img src="assets/moonlight-pier-desktop.png" width="2560" height="1440" fetchpriority="low" loading="lazy" decoding="async" alt="">
+          </button>
+          <div class="row-info">
+            <p class="row-name">橫式</p>
+            <p class="row-dim">2560 × 1440</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn" data-preview="desktop">檢視</button>
+            <a class="mini-btn mini-btn-soft" href="assets/moonlight-pier-desktop.png" download="moonlight-pier-2560x1440.png">下載</a>
+          </div>
+        </li>
+
+        <li class="original-row">
+          <button type="button" class="row-preview preview-tall" data-preview="phone" aria-label="檢視直式原圖">
+            <img src="assets/moonlight-pier-phone.png" width="1290" height="2796" fetchpriority="low" loading="lazy" decoding="async" alt="">
+          </button>
+          <div class="row-info">
+            <p class="row-name">直式</p>
+            <p class="row-dim">1290 × 2796</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn" data-preview="phone">檢視</button>
+            <a class="mini-btn mini-btn-soft" href="assets/moonlight-pier-phone.png" download="moonlight-pier-1290x2796.png">下載</a>
+          </div>
+        </li>
+
+        <li class="original-row">
+          <button type="button" class="row-preview preview-square" data-preview="avatar" aria-label="檢視方形原圖">
+            <img src="assets/moonlight-reverb-avatar.png" width="800" height="800" fetchpriority="low" loading="lazy" decoding="async" alt="">
+          </button>
+          <div class="row-info">
+            <p class="row-name">方形</p>
+            <p class="row-dim">800 × 800</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="mini-btn" data-preview="avatar">檢視</button>
+            <a class="mini-btn mini-btn-soft" href="assets/moonlight-reverb-avatar.png" download="moonlight-pier-800x800.png">下載</a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Single-image full inspection view (for iOS/Android long-press save) -->
+      <div id="sheet-viewer" class="sheet-viewer" hidden>
+        <div class="viewer-stage">
+          <img id="viewer-img" src="assets/moonlight-pier-desktop.png" alt="原圖檢視">
+        </div>
+        <div class="viewer-bar">
+          <p class="viewer-tip">長按圖片可儲存</p>
+          <div class="viewer-actions">
+            <a id="viewer-raw" class="mini-btn" href="assets/moonlight-pier-desktop.png" target="_blank" rel="noopener noreferrer">開原圖</a>
+            <a id="viewer-download" class="mini-btn mini-btn-soft" href="assets/moonlight-pier-desktop.png" download="moonlight-pier-2560x1440.png">下載 PNG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <p id="live-status" class="sr-only" aria-live="polite"></p>
+  <noscript>
+    <div class="noscript-banner">
+      <a href="assets/moonlight-pier-desktop.png">橫式</a> · <a href="assets/moonlight-pier-phone.png">直式</a> · <a href="assets/moonlight-reverb-avatar.png">方形</a>
+    </div>
+  </noscript>
+</body>
+</html>
